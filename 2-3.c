@@ -68,12 +68,17 @@ printf("Треугольник не остроугольный.\n");
 return 0;
 }
 
-double GetPositiveValue(const char *name) {
+double GetPositiveValue(const char *name)
+{
 double value = 0.0;
+
+if (name == NULL || name[0] == '\0') {
+printf("Ошибка: не задано название числа.\n");
+exit(1);
+}
 
 printf("Введите %s: ", name);
 
-/* scanf возвращает количество успешно считанных значений */
 if (scanf("%lf", &value) != 1) {
 printf("Ошибка: нужно ввести число.\n");
 exit(1);

@@ -1,76 +1,91 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
+
 
 /**
-* @brief Считывает положительное число.
-* @param name Название числа.
-* @return Введенное число.
+* @brief получает число и проверяет его корректность
+*
+* @return полученное значение
 */
-double GetPositiveValue(const char *name);
+double GetValue();
+
 
 /**
-* @brief Вычисляет значение функции.
-* @param x Аргумент функции.
-* @return Значение функции.
+* @brief табуляция функции
+*
+* @param start - начало интервала
+* @param end - конец интервала
+* @param step - шаг интервала
 */
-double calc_y(const double x);
+void Result(const double start, const double end, const double step);
+
 
 /**
-* @brief Главная функция программы.
-* @return 0 при успешном завершении.
+* @brief проверяет корректность шага и интервала
+*
+* @param start - начало интервала
+* @param end - конец интервала
+* @param step - шаг интервала
+*/
+void Limit(const double start, const double end, const double step);
+
+
+/**
+* @brief точка входа в программу
+*
+* @return при успешном выполнении возвращает 0
 */
 int main()
 {
-double x_start = GetPositiveValue("начальное значение x");
-double x_end = GetPositiveValue("конечное значение x");
-double dx = GetPositiveValue("шаг");
+printf("Введите начало интервала: ");
+double start = GetValue();
 
-if (x_start > x_end) {
-printf("Ошибка: неправильный интервал.\n");
-return 1;
-}
+printf("Введите конец интервала: ");
+double end = GetValue();
 
-printf("\nТаблица значений:\n");
-printf("x\t y\n");
+printf("Введите шаг интервала: ");
+double step = GetValue();
 
-for (double x = x_start; x <= x_end + 0.000001; x += dx) {
-printf("%.2lf\t %.6lf\n", x, calc_y(x));
-}
+Limit(start, end, step);
+Result(start, end, step);
 
 return 0;
 }
 
-/**
-* @brief Считывает положительное число с клавиатуры.
-* @param name Название вводимого числа.
-* @return Введенное число.
-*/
-double GetPositiveValue(const char *name)
+
+double GetValue()
 {
-double value = 0.0;
+double value = 0;
 
-if (name == NULL || name[0] == '\0') {
-printf("Ошибка: пустое название.\n");
-exit(1);
-}
-
-printf("Введите %s: ", name);
-
-if (scanf("%lf", &value) != 1 || value <= 0) {
-printf("Ошибка: введите положительное число.\n");
+if (scanf("%lf", &value) != 1) {
+printf("Ошибка: неверный ввод\n");
 exit(1);
 }
 
 return value;
 }
 
-/**
-* @brief Вычисляет функцию y = x + cos(x^0.52 + 2).
-* @param x Аргумент функции.
-* @return Значение функции.
-*/
-double calc_y(const double x)
+
+void Limit(const double start, const double end, const double step)
 {
-return x + cos(pow(x, 0.52) + 2);
+if (step <= 0 || start > end) {
+printf("Ошибка: неверный шаг или интервал\n");
+exit(1);
+}
+}
+
+
+void Result(const double start, const double end, const double step)
+{
+for (double x = start; x <= end + step / 2; x += step) {
+
+if (x < 0) {
+printf("x = %.2f, функция не определена\n", x);
+} else {
+double y = x + cos(pow(x, 0.52) + 2);
+
+printf("x = %.2f, y = %.4f\n", x, y);
+}
+}
 }

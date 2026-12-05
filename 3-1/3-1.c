@@ -78,7 +78,7 @@ exit(1);
 
 void Result(const double start, const double end, const double step)
 {
-for (double x = start; x <= end + step / 2; x += step) {
+for (double x = start; x <= end; x += step) {
 
 if (x < 0) {
 printf("x = %.2f, функция не определена\n", x);

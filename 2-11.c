@@ -65,3 +65,5 @@ double getPositiveDouble()
 
     return value;
 }
+    return value;
+}
